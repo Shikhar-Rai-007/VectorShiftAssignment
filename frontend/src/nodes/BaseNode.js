@@ -1,31 +1,3 @@
-// nodes/BaseNode.js
-// ─────────────────────────────────────────────────────────────────────────────
-// createNode(config) → React component
-//
-// This is the single abstraction that every node type is built from.
-// Defining a new node requires only a plain-object config — no JSX, no
-// repeated Handle boilerplate, no copy-pasted style blocks.
-//
-// config shape:
-//   title    : string                    node header label
-//   color    : ColorKey                  accent palette key (see PALETTE)
-//   icon     : string                    emoji / glyph shown in header badge
-//   category : string                    small sub-label under the title
-//   inputs   : { id, label }[]           left-side target handles
-//   outputs  : { id, label }[]           right-side source handles
-//   fields   : FieldConfig[]             editable fields rendered in the body
-//   width    : number  (default 220)     node width in px
-//
-// FieldConfig:
-//   id          string
-//   label       string
-//   type        'text' | 'textarea' | 'select' | 'number' | 'toggle'
-//   default     any
-//   options     string[]   (select only)
-//   placeholder string
-//   rows        number     (textarea only)
-// ─────────────────────────────────────────────────────────────────────────────
-
 import { useState, useCallback } from 'react';
 import { Handle, Position } from 'reactflow';
 
@@ -52,10 +24,7 @@ export function createNode(config) {
   } = config;
 
   const pal = PALETTE[color] ?? PALETTE.purple;
-
-  // The component returned here is what ReactFlow renders
   function NodeComponent({ id, data }) {
-    // Initialise field values from data prop or field defaults
     const [values, setValues] = useState(() =>
       Object.fromEntries(fields.map(f => [f.id, data?.[f.id] ?? f.default ?? '']))
     );
@@ -63,8 +32,6 @@ export function createNode(config) {
 
     const update = useCallback((fieldId, val) =>
       setValues(prev => ({ ...prev, [fieldId]: val })), []);
-
-    // ── helpers ──────────────────────────────────────────────────────────────
     const handleTop = (idx, total) =>
       total === 1 ? '50%' : `${((idx + 1) / (total + 1)) * 100}%`;
 
@@ -74,8 +41,6 @@ export function createNode(config) {
       width: 10, height: 10,
       ...extra,
     });
-
-    // ── render ───────────────────────────────────────────────────────────────
     return (
       <div
         onMouseEnter={() => setHovered(true)}
@@ -94,7 +59,6 @@ export function createNode(config) {
           fontFamily: 'var(--font-mono)',
         }}
       >
-        {/* ── Input handles (left) ─────────────────────────────────────────── */}
         {inputs.map((inp, i) => (
           <Handle
             key={inp.id}
@@ -106,7 +70,7 @@ export function createNode(config) {
           />
         ))}
 
-        {/* ── Output handles (right) ───────────────────────────────────────── */}
+       
         {outputs.map((out, i) => (
           <Handle
             key={out.id}
@@ -118,7 +82,6 @@ export function createNode(config) {
           />
         ))}
 
-        {/* ── Header ───────────────────────────────────────────────────────── */}
         <div style={{
           background: pal.dim,
           borderBottom: `1px solid ${pal.main}28`,
@@ -126,7 +89,6 @@ export function createNode(config) {
           padding: '9px 12px 8px',
           display: 'flex', alignItems: 'center', gap: 8,
         }}>
-          {/* Icon badge */}
           <div style={{
             width: 26, height: 26, borderRadius: 6, flexShrink: 0,
             background: pal.dim, border: `1px solid ${pal.main}38`,
@@ -136,7 +98,6 @@ export function createNode(config) {
             {icon}
           </div>
 
-          {/* Title + category */}
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
               fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
@@ -154,16 +115,12 @@ export function createNode(config) {
               </div>
             )}
           </div>
-
-          {/* Status dot */}
           <div style={{
             width: 5, height: 5, borderRadius: '50%', flexShrink: 0,
             background: pal.main, boxShadow: `0 0 5px ${pal.main}`,
             animation: 'pulseGlow 2.5s ease-in-out infinite',
           }} />
         </div>
-
-        {/* ── Handle port labels ────────────────────────────────────────────── */}
         {inputs.map((inp, i) => (
           <PortLabel key={`il-${inp.id}`} label={inp.label} side="left"
             top={handleTop(i, inputs.length)} color={pal.main} />
@@ -172,8 +129,6 @@ export function createNode(config) {
           <PortLabel key={`ol-${out.id}`} label={out.label} side="right"
             top={handleTop(i, outputs.length)} color={pal.main} />
         ))}
-
-        {/* ── Fields ───────────────────────────────────────────────────────── */}
         {fields.length > 0 && (
           <div style={{ padding: '10px 11px 12px', display: 'flex', flexDirection: 'column', gap: 7 }}>
             {fields.map(field => (
@@ -188,8 +143,6 @@ export function createNode(config) {
             ))}
           </div>
         )}
-
-        {/* Spacer when no fields but handles exist */}
         {fields.length === 0 && (inputs.length > 0 || outputs.length > 0) && (
           <div style={{ height: 28 }} />
         )}
@@ -201,7 +154,7 @@ export function createNode(config) {
   return NodeComponent;
 }
 
-// ── Port label ────────────────────────────────────────────────────────────────
+
 function PortLabel({ label, side, top, color }) {
   const isLeft = side === 'left';
   return (
@@ -219,8 +172,6 @@ function PortLabel({ label, side, top, color }) {
     </div>
   );
 }
-
-// ── Field renderer ─────────────────────────────────────────────────────────────
 function Field({ field, value, onChange, accentColor, accentGlow }) {
   const label = (
     <div style={{
@@ -312,8 +263,6 @@ function Field({ field, value, onChange, accentColor, accentGlow }) {
       </div>
     );
   }
-
-  // default → text
   return (
     <div>
       {label}

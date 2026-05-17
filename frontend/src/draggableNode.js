@@ -1,4 +1,3 @@
-// draggableNode.js — styled draggable node chip
 import { useState } from 'react';
 
 export const DraggableNode = ({ type, label, icon = '◈', color = '#6c5ce7' }) => {

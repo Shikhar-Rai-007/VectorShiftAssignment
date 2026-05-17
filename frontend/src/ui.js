@@ -1,6 +1,3 @@
-// ui.js — main canvas
-// Uses ReactFlow's own useNodesState/useEdgesState for canvas state,
-// and syncs a snapshot to Zustand (via setPipeline) only for submit.js to read.
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import ReactFlow, {
@@ -17,7 +14,6 @@ import 'reactflow/dist/style.css';
 
 const proOptions = { hideAttribution: true };
 
-// nodeTypes must be defined outside the component to keep a stable reference
 const nodeTypes = {
   customInput:  InputNode,
   customOutput: OutputNode,
@@ -29,14 +25,11 @@ const nodeTypes = {
 export const PipelineUI = () => {
   const reactFlowWrapper = useRef(null);
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
-
-  // ReactFlow owns canvas state — no Zustand involvement here
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const { getNodeID, setPipeline } = useStore();
 
-  // Sync snapshot to Zustand after every change so submit.js can read it
   useEffect(() => {
     setPipeline(nodes, edges);
   }, [nodes, edges, setPipeline]);

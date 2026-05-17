@@ -1,4 +1,3 @@
-// inputNode.js — rebuilt with BaseNode abstraction
 import { createNode } from './BaseNode';
 
 export const InputNode = createNode({

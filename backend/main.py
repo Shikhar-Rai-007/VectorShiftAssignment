@@ -1,4 +1,3 @@
-# main.py — VectorShift pipeline backend (Part 4)
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel

@@ -1,4 +1,3 @@
-// toolbar.js — styled sidebar with all 9 node types
 import { DraggableNode } from './draggableNode';
 
 const NODES = [

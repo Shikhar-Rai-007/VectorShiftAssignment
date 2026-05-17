@@ -1,4 +1,3 @@
-// llmNode.js — rebuilt with BaseNode abstraction
 import { createNode } from './BaseNode';
 
 export const LLMNode = createNode({

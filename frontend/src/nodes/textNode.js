@@ -1,4 +1,3 @@
-// textNode.js — Part 3: dynamic resize + variable handle detection
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Handle, Position } from 'reactflow';
 
@@ -19,28 +18,17 @@ export const TextNode = ({ id, data }) => {
   const [hovered, setHovered] = useState(false);
   const [dims, setDims] = useState({ w: MIN_W, h: MIN_H });
   const taRef = useRef(null);
-  // Track previous dims to avoid setState when nothing changed
   const dimsRef = useRef({ w: MIN_W, h: MIN_H });
 
-  // ── Auto-resize ────────────────────────────────────────────────────────────
-  // We mutate the textarea height directly via the DOM (no state), then only
-  // call setDims for the *node wrapper* width/height when the values change.
-  // This breaks the render → effect → render loop.
   useEffect(() => {
     const el = taRef.current;
     if (!el) return;
-
-    // Temporarily shrink to measure natural scroll height, without setState
-    el.style.height = '0px';
+   el.style.height = '0px';
     const newH = Math.max(MIN_H, Math.min(el.scrollHeight, 300));
-    el.style.height = newH + 'px';   // write directly to DOM — no re-render
-
-    // Width from longest line
+    el.style.height = newH + 'px';  
     const longestLine = text.split('\n').reduce((a, b) => b.length > a.length ? b : a, '');
     const newW = Math.max(MIN_W, Math.min(MIN_W + longestLine.length * 5.5, MAX_W));
     const roundedW = Math.round(newW);
-
-    // Only call setDims when the value actually changes — prevents infinite loop
     if (roundedW !== dimsRef.current.w || newH !== dimsRef.current.h) {
       dimsRef.current = { w: roundedW, h: newH };
       setDims({ w: roundedW, h: newH });
@@ -71,18 +59,13 @@ export const TextNode = ({ id, data }) => {
         fontFamily: 'var(--font-mono)',
       }}
     >
-      {/* Variable input handles (left) */}
       {vars.map((v, i) => (
         <Handle key={v} type="target" position={Position.Left}
           id={`${id}-${v}`} title={v}
           style={handleS({ top: handleTop(i, vars.length) })} />
       ))}
-
-      {/* Output handle (right) */}
       <Handle type="source" position={Position.Right}
         id={`${id}-output`} style={handleS({ top: '50%' })} />
-
-      {/* Header */}
       <div style={{
         background: PAL.dim, borderBottom: `1px solid ${PAL.main}28`,
         borderRadius: 'var(--node-radius) var(--node-radius) 0 0',
@@ -99,8 +82,6 @@ export const TextNode = ({ id, data }) => {
         </div>
         <div style={{ width: 5, height: 5, borderRadius: '50%', background: PAL.main, boxShadow: `0 0 5px ${PAL.main}`, animation: 'pulseGlow 2.5s ease-in-out infinite', flexShrink: 0 }} />
       </div>
-
-      {/* Variable port labels */}
       {vars.map((v, i) => (
         <div key={`vl-${v}`} style={{
           position: 'absolute', right: '100%', top: handleTop(i, vars.length), marginRight: 14,
@@ -112,8 +93,6 @@ export const TextNode = ({ id, data }) => {
           maxWidth: 80, overflow: 'hidden', textOverflow: 'ellipsis',
         }}>{v}</div>
       ))}
-
-      {/* Body */}
       <div style={{ padding: '10px 11px 12px' }}>
         <div style={{ fontSize: 8, color: 'var(--text-muted)', letterSpacing: 1.1, textTransform: 'uppercase', marginBottom: 3 }}>Text</div>
         <textarea
@@ -135,7 +114,6 @@ export const TextNode = ({ id, data }) => {
           onFocus={e => { e.target.style.borderColor = PAL.main + '70'; e.target.style.boxShadow = `0 0 0 2px ${PAL.glow}`; }}
           onBlur={e => { e.target.style.borderColor = 'var(--border)'; e.target.style.boxShadow = 'none'; }}
         />
-        {/* Variable chips */}
         {vars.length > 0 && (
           <span style={{ color: PAL.main, marginLeft: 6 }}>
             · {vars.length} variable{vars.length > 1 ? 's' : ''} detected

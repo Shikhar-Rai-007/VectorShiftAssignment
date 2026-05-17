@@ -1,11 +1,7 @@
-// submit.js — Part 4: backend integration + result alert
 import { useState } from 'react';
 import { useStore } from './store';
 
 
-
-
-/* ── Result Modal ─────────────────────────────────────────────────────────── */
 function ResultModal({ result, onClose }) {
   if (!result) return null;
   const isErr = !result.ok;
@@ -108,7 +104,6 @@ function StatRow({ icon, label, value, color }) {
   );
 }
 
-/* ── Submit Button ────────────────────────────────────────────────────────── */
 export const SubmitButton = () => {
   const { nodes, edges } = useStore();
   const [loading, setLoading] = useState(false);
@@ -134,7 +129,6 @@ export const SubmitButton = () => {
 
   return (
     <>
-      {/* Bottom bar */}
       <div style={{
         height: 50, background: 'var(--bg-secondary)',
         borderTop: '1px solid var(--border)',
@@ -142,7 +136,6 @@ export const SubmitButton = () => {
         justifyContent: 'space-between',
         padding: '0 20px', flexShrink: 0, zIndex: 10,
       }}>
-        {/* Live stats */}
         <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
           <Stat label="Nodes" value={nodes.length} color="var(--cyan)" />
           <Stat label="Edges" value={edges.length} color="var(--accent-light)" />
@@ -151,8 +144,6 @@ export const SubmitButton = () => {
         <div style={{ fontSize: 9, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', letterSpacing: 0.5 }}>
           Delete key removes selection
         </div>
-
-        {/* Run button */}
         <button
           onClick={handleSubmit}
           disabled={loading}
