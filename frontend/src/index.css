@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary:   #08080f;
+  --bg-secondary: #0f0f1a;
+  --bg-card:      #13131e;
+  --bg-card-hover:#1a1a28;
+  --border:       #252535;
+  --border-bright:#363650;
+  --accent:       #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-dim:   rgba(108,92,231,0.13);
+  --accent-glow:  rgba(108,92,231,0.38);
+  --green:        #00cec9;
+  --green-dim:    rgba(0,206,201,0.13);
+  --orange:       #fd9644;
+  --orange-dim:   rgba(253,150,68,0.13);
+  --red:          #ff6b81;
+  --red-dim:      rgba(255,107,129,0.13);
+  --cyan:         #74b9ff;
+  --cyan-dim:     rgba(116,185,255,0.13);
+  --pink:         #fd79a8;
+  --pink-dim:     rgba(253,121,168,0.13);
+  --yellow:       #ffeaa7;
+  --yellow-dim:   rgba(255,234,167,0.13);
+  --text-primary:   #dfe6e9;
+  --text-secondary: #7f8c9a;
+  --text-muted:     #4a5568;
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --node-radius: 10px;
+  --shadow-node: 0 4px 20px rgba(0,0,0,0.55), 0 0 0 1px var(--border);
+  --transition: 0.18s cubic-bezier(0.4,0,0.2,1);
+}
+
+html, body, #root { height: 100%; width: 100%; overflow: hidden; background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-mono); }
+
+.react-flow__background { background: var(--bg-primary); }
+.react-flow__edge-path { stroke: var(--accent-light); stroke-width: 1.5; opacity: 0.6; }
+.react-flow__edge.selected .react-flow__edge-path, .react-flow__edge:hover .react-flow__edge-path { opacity: 1; }
+.react-flow__connection-path { stroke: var(--accent-light); stroke-width: 1.5; }
+.react-flow__controls { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-node); }
+.react-flow__controls-button { background: var(--bg-card); border: none; border-bottom: 1px solid var(--border); color: var(--text-secondary); transition: var(--transition); }
+.react-flow__controls-button:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+.react-flow__controls-button svg { fill: currentColor; }
+.react-flow__minimap { background: var(--bg-card) !important; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.react-flow__minimap-mask { fill: rgba(8,8,15,0.7); }
+.react-flow__minimap-node { fill: var(--border-bright); }
+.react-flow__handle { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-card); transition: transform 0.18s; cursor: crosshair; }
+.react-flow__handle:hover { transform: scale(1.5); }
+.react-flow__handle-left { left: -5px; }
+.react-flow__handle-right { right: -5px; }
+
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.94) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
